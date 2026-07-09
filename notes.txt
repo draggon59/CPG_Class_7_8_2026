@@ -1,0 +1,200 @@
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ ls ../Downloads/
+ ChromeSetup.exe*                                   VirtualBox-7.2.10-174163-Win.exe*   scripts_chocolatey-main/
+'HP Smart Installer.exe'*                           VisioPro2021Retail.img              scripts_chocolatey-main.zip
+ Installation-Microsoft-Visio-and-Project2021.pdf   desktop.ini                         terraform_1.13.3_windows_386.zip
+ Installation-Office-ProPlus2021.pdf                gnupg-w32-2.5.20_20260513.exe*      terraform_1.13.3_windows_amd64.zip
+ KeePass-1.40.1-Setup.exe*                          lab0708_credz.pem                   vlc-3.0.18-win32.exe*
+ LICENSE.txt                                        npp.8.7.7.Installer.exe*
+ ProPlus2021Retail.img                              picpick_inst.exe*
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ export EC2_USER="ec2-user"
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ echo EC2_USER
+EC2_USER
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ echo $EC2_USER
+ec2-user
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ export EC2_HOST="3.147.51.113"
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ echo $EC2_HOST
+3.147.51.113
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ export KEY_NAME="lab0708_credz.pem"
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ echo $KEY_NAME
+lab0708_credz.pem
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ ls ~/.ssh/
+ls: cannot access '/c/Users/termokatPC/.ssh/': No such file or directory
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ mkdir ~/.ssh/
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ ls ~/.ssh/
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ mv ../Downloads/lab0708_credz.pem ../.ssh/lab0708_credz.pem
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ ls ~/.ssh/
+lab0708_credz.pem
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ export KEY_PATH="$HOME/.ssh/$KEY_NAME"
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ echo KEY_PATH
+KEY_PATH
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ echo $KEY_PATH
+/c/Users/termokatPC/.ssh/lab0708_credz.pem
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ chmod 700 "$HOME/.ssh"
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ chmod 400 "$KEY_PATH"
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$
+^C
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ ls -l "$KEY_PATH"
+-r--r--r-- 1 termokatPC 197121 1674 Jul  8 20:17 /c/Users/termokatPC/.ssh/lab0708_credz.pem
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
+$ ssh -i "$KEY_PATH" "$EC2_USER@$EC2_HOST"
+The authenticity of host '3.147.51.113 (3.147.51.113)' can't be established.
+ED25519 key fingerprint is: SHA256:+bZyer8hZNw9u493uLtUWsxhJ5tGKq8exag+oJUHha0
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '3.147.51.113' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Wed Jul  8 23:18:55 2026 from 3.16.146.3
+[ec2-user@ip-172-31-15-65 ~]$ pwd
+/home/ec2-user
+[ec2-user@ip-172-31-15-65 ~]$ ls -l
+total 0
+drwxr-xr-x. 10 ec2-user ec2-user 104 Jul  8 23:20 prod-vim-lab
+drwxr-xr-x.  2 ec2-user ec2-user  35 Jul  8 23:24 setup
+[ec2-user@ip-172-31-15-65 ~]$ whoami
+ec2-user
+[ec2-user@ip-172-31-15-65 ~]$ ls -al
+total 20
+drwx------.  5 ec2-user ec2-user  128 Jul  8 23:33 .
+drwxr-xr-x.  3 root     root       22 Jul  8 23:07 ..
+-rw-------.  1 ec2-user ec2-user 6170 Jul  8 23:33 .bash_history
+-rw-r--r--.  1 ec2-user ec2-user   18 Jan 28  2023 .bash_logout
+-rw-r--r--.  1 ec2-user ec2-user  141 Jan 28  2023 .bash_profile
+-rw-r--r--.  1 ec2-user ec2-user  492 Jan 28  2023 .bashrc
+drwx------.  2 ec2-user ec2-user   29 Jul  8 23:07 .ssh
+drwxr-xr-x. 10 ec2-user ec2-user  104 Jul  8 23:20 prod-vim-lab
+drwxr-xr-x.  2 ec2-user ec2-user   35 Jul  8 23:24 setup
+[ec2-user@ip-172-31-15-65 ~]$ cd prod-vim-lab/
+[ec2-user@ip-172-31-15-65 prod-vim-lab]$ ls -al
+total 0
+drwxr-xr-x. 10 ec2-user ec2-user 104 Jul  8 23:20 .
+drwx------.  5 ec2-user ec2-user 128 Jul  8 23:33 ..
+drwxr-xr-x.  2 ec2-user ec2-user  20 Jul  8 23:20 app
+drwxr-xr-x.  2 ec2-user ec2-user   6 Jul  8 23:20 archive
+drwxr-xr-x.  2 ec2-user ec2-user  20 Jul  8 23:20 bin
+drwxr-xr-x.  2 ec2-user ec2-user  22 Jul  8 23:20 config
+drwxr-xr-x.  2 ec2-user ec2-user  27 Jul  8 23:20 data
+drwxr-xr-x.  2 ec2-user ec2-user  33 Jul  8 23:20 docs
+drwxr-xr-x.  2 ec2-user ec2-user   6 Jul  8 23:20 logs
+drwxr-xr-x.  2 ec2-user ec2-user   6 Jul  8 23:20 run
+[ec2-user@ip-172-31-15-65 prod-vim-lab]$ tree .
+-bash: tree: command not found
+[ec2-user@ip-172-31-15-65 prod-vim-lab]$ sudo apt install tree
+sudo: apt: command not found
+[ec2-user@ip-172-31-15-65 prod-vim-lab]$ sudo yum install tree
+Amazon Linux 2023 Kernel Livepatch repository                                                    486 kB/s |  55 kB     00:00
+Dependencies resolved.
+=================================================================================================================================
+ Package                 Architecture              Version                                  Repository                      Size
+=================================================================================================================================
+Installing:
+ tree                    x86_64                    1.8.0-6.amzn2023.0.2                     amazonlinux                     56 k
+
+Transaction Summary
+=================================================================================================================================
+Install  1 Package
+
+Total download size: 56 k
+Installed size: 113 k
+Is this ok [y/N]: y
+Downloading Packages:
+tree-1.8.0-6.amzn2023.0.2.x86_64.rpm                                                             1.3 MB/s |  56 kB     00:00
+---------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                            704 kB/s |  56 kB     00:00
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                         1/1
+  Installing       : tree-1.8.0-6.amzn2023.0.2.x86_64                                                                        1/1
+  Running scriptlet: tree-1.8.0-6.amzn2023.0.2.x86_64                                                                        1/1
+  Verifying        : tree-1.8.0-6.amzn2023.0.2.x86_64                                                                        1/1
+
+Installed:
+  tree-1.8.0-6.amzn2023.0.2.x86_64
+
+Complete!
+[ec2-user@ip-172-31-15-65 prod-vim-lab]$ tree .
+.
+├── app
+│   └── app.py
+├── archive
+├── bin
+│   └── appctl
+├── config
+│   └── app.conf
+├── data
+│   └── allowlist.txt
+├── docs
+│   └── incident_ticket.txt
+├── logs
+└── run
+
+8 directories, 5 files
+[ec2-user@ip-172-31-15-65 prod-vim-lab]$ cd app/
+[ec2-user@ip-172-31-15-65 app]$ vi app.py
+
+[No write since last change]
+/bin/bash: line 1: wq: command not found
+
+shell returned 127
+
+Press ENTER or type command to continue
+[ec2-user@ip-172-31-15-65 app]$ exit
+logout
+Connection to 3.147.51.113 closed.
+
+termokatPC@FAMILY-DELL-PC MINGW64 ~/Documents
